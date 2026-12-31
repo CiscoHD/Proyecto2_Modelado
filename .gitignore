@@ -1,10 +1,10 @@
 build/
 reporte/auto/
+reporte/svg-inkscape/
 
 subprojects/
 !subprojects/*.wrap
 
-/svg-inkscape/
 *.synctex(busy)
 *_region_.tex
 *.aux
