@@ -54,7 +54,7 @@
                   <object class="GtkImage" id="img_album">
                     <property name="halign">center</property>
                     <property name="icon-name">media-optical-cd-audio-symbolic</property>
-                    <property name="pixel-size">96</property>
+                    <property name="pixel-size">120</property>
                   </object>
                 </child>
                 <child>
