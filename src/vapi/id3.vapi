@@ -14,5 +14,8 @@ namespace Id3 {
 
 	[CCode (cname = "recuperar_datos")]
 	public Datos? recuperar_datos(string ruta_archivo);
+
+	[CCode (cname = "recuperar_marco_img")]
+	public GLib.Bytes? recuperar_marco_img(string ruta_rchivo, int tipo_imagen);
 	
 }

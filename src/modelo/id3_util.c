@@ -19,6 +19,54 @@ static int es_id3v24(char *ruta_archivo) {
   return 0;
 }
 
+GBytes* recuperar_marco_img(char *ruta_archivo, int tipo_imagen_buscado) {
+  if(ruta_archivo == NULL)
+    return NULL;
+
+  struct id3_file *file = id3_file_open(ruta_archivo, ID3_FILE_MODE_READONLY);
+  if(!file) {
+    return NULL;
+  }
+
+  struct id3_tag *tag = id3_file_tag(file);
+  if(!tag) {
+    id3_file_close(file);
+    return NULL;
+  }
+
+  GBytes *imagen = NULL;
+  int i = 0;
+  struct id3_frame *frame;
+
+  while((frame = id3_tag_findframe(tag, "APIC", i++)) != NULL) {
+    if(!frame || frame->nfields < 5)
+      continue;
+
+    union id3_field *field_picture_type = id3_frame_field(frame, 2);
+    if(!field_picture_type)
+      continue;
+
+    int picture_type = id3_field_getint(field_picture_type);
+    if(picture_type != tipo_imagen_buscado)
+      continue;
+
+    union id3_field *field_picture_data = id3_frame_field(frame, 4);
+    if(!field_picture_data)
+      continue;
+
+    id3_length_t length = 0;
+    id3_byte_t *picture_data = id3_field_getbinarydata(field_picture_data, &length);
+
+    if(picture_data != NULL && length > 0) {
+      imagen = g_bytes_new(picture_data, length);
+      break;
+    }
+  }
+
+  id3_file_close(file);
+  return imagen;      
+}
+
 static char* recuperar_marco(struct id3_tag *tag, char *marco) {
   struct id3_frame *frame = id3_tag_findframe(tag, marco, 0);
   if(!frame || frame->nfields <= 1) 
