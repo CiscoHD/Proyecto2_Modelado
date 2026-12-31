@@ -268,14 +268,14 @@ namespace Bdm {
 			""";
 
 			Statement stmt;
-			if (db.prepare_v2(buscar, buscar.length, out stmt) != OK) {
+			if(db.prepare_v2(buscar, buscar.length, out stmt) != OK) {
 				stderr.printf("Error en obtener_integrantes_grupo: %s\n", db.errmsg());
 				return integrantes;
 			}
 
 			stmt.bind_int(1, id_group);
 
-			while (stmt.step() == ROW) {
+			while(stmt.step() == ROW) {
 				Person p = new PersonBuilder()
 					.with_id_person(stmt.column_int(0))
 					.with_stage_name(stmt.column_text(1))
@@ -288,6 +288,47 @@ namespace Bdm {
 			return integrantes;
 		}
 
+		public string? obtener_ruta_por_album(Album a) {
+			if(a.id == null)
+				return null;
+			
+			string buscar = "SELECT path FROM rolas WHERE id_album = ? LIMIT 1";
+
+			Statement stmt;
+			if(db.prepare_v2(buscar, buscar.length, out stmt) != OK) {
+				stderr.printf("Error en obtener_ruta_por_album: %s\n", db.errmsg());
+				return null;
+			}
+
+			stmt.bind_int(1, a.id);
+
+			int res = stmt.step();
+			if(res != ROW)
+				return null;
+
+			return stmt.column_text(0);
+		}
+
+		public string? obtener_ruta_por_performer(Performer p) {
+			if(p.id_performer == null)
+				return null;
+			
+			string buscar = "SELECT path FROM rolas WHERE id_performer = ? LIMIT 1";
+
+			Statement stmt;
+			if(db.prepare_v2(buscar, buscar.length, out stmt) != OK) {
+				stderr.printf("Error en obtener_ruta_por_album: %s\n", db.errmsg());
+				return null;
+			}
+
+			stmt.bind_int(1, p.id_performer);
+
+			int res = stmt.step();
+			if(res != ROW)
+				return null;
+
+			return stmt.column_text(0);
+		}
 
 		public void actualizar_rola(Rola r) {
 			string actualizar =
@@ -793,5 +834,7 @@ namespace Bdm {
 			}
 			return false;
 		}
+
+		
 	}
 }
