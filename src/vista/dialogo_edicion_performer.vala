@@ -59,6 +59,12 @@ namespace Gui {
 			Object(transient_for: ventana_padre);
 			this.performer = performer;
 
+			Gdk.Texture? imagen = GestorImagenes.get_instancia().get_imagen_performer(performer);
+			if(imagen != null)
+				img_performer.paintable = imagen;
+			else
+				img_performer.icon_name = "user-info-symbolic";
+
 			drop_type.notify["selected"].connect(on_type_changed);
 			integrantes_tmp = new List<Person>();
 			
@@ -213,15 +219,15 @@ namespace Gui {
 			switch(id_type) {
 			case 0:
 				stack_tipo.visible_child_name = "vista_person";
-				img_performer.icon_name = "avatar-default-symbolic";
+				// img_performer.icon_name = "avatar-default-symbolic";
 				break;
 			case 1:
 				stack_tipo.visible_child_name = "vista_group";
-				img_performer.icon_name = "system-users-symbolic";
+				// img_performer.icon_name = "system-users-symbolic";
 				break;
 			default:
 				stack_tipo.visible_child_name = "vista_unknown";
-				img_performer.icon_name = "help-browser-symbolic";
+				// img_performer.icon_name = "help-browser-symbolic";
 				break;
 			}
 		}

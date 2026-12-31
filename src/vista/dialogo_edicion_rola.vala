@@ -1,10 +1,14 @@
 using Gtk;
+using Gdk;
 using Bdm;
 
 namespace Gui {
 	[GtkTemplate (ui = "/mx/unam/BDM/vista/ui/dialogo_edicion_rola.ui")]
 	public class DialogoEdicionRola : Dialog {
 
+		[GtkChild]
+		private unowned Gtk.Image img_rola;
+		
 		[GtkChild]
 		private unowned Gtk.Entry entry_path;
 		
@@ -42,6 +46,10 @@ namespace Gui {
 		public DialogoEdicionRola(Rola r, Window ventana_padre) {
 			Object(transient_for: ventana_padre);
 			this.rola = r;
+
+			Texture? portada = GestorImagenes.get_instancia().get_portada_album(r.album, r.path);
+			if(portada != null)
+				img_rola.paintable = portada;
 
 			entry_path.text = r.path;
             entry_title.text = r.title;

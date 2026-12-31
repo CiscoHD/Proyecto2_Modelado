@@ -1,10 +1,14 @@
 using Gtk;
+using Gdk;
 using Bdm;
 
 namespace Gui {
 	[GtkTemplate (ui = "/mx/unam/BDM/vista/ui/dialogo_edicion_album.ui")]
 	public class DialogoEdicionAlbum : Dialog {
 		
+		[GtkChild]
+		private unowned Image img_album;
+
 		[GtkChild]
 		private unowned Entry entry_path;
 
@@ -28,6 +32,10 @@ namespace Gui {
 			Object(transient_for: ventana_padre);
 			this.album = a;
 
+			Texture? portada = GestorImagenes.get_instancia().get_portada_album(a);
+			if(portada != null)
+				img_album.paintable = portada;
+			
 			entry_path.text = a.path;
 			entry_name.text = a.name;
 			entry_year.text = a.year.to_string();

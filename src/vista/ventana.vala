@@ -182,7 +182,14 @@ namespace Gui {
 			box.margin_top = 4;
 			box.margin_bottom = 4;
 			
-            Image img = new Image.from_icon_name("folder-music-symbolic");
+            Image img = new Image();
+			img.pixel_size = 50;
+			Gdk.Texture? portada = GestorImagenes.get_instancia().get_portada_album(rola.album, rola.path);
+			if(portada != null) 
+				img.paintable = portada;
+			else 
+				img.icon_name = "folder-music-symbolic";
+			
             Label lbl_title = new Label(rola.title);
 			lbl_title.xalign = 0.0f;
 			lbl_title.ellipsize = Pango.EllipsizeMode.END;
@@ -243,8 +250,14 @@ namespace Gui {
 			box.margin_top = 6;
 			box.margin_bottom = 6;
 
-			Image img = new Image.from_icon_name("media-optical-cd-audio-symbolic");
-			img.pixel_size = 64;
+			Image img = new Image();
+			Gdk.Texture? portada = GestorImagenes.get_instancia().get_portada_album(album);
+			if(portada != null)
+				img.paintable = portada;
+			else
+				img.icon_name = "media-optical-cd-audio-symbolic";
+			
+			img.pixel_size = 120;
 			
 			Label lbl_name = new Label(album.name);
 			lbl_name.wrap = true;
@@ -291,8 +304,13 @@ namespace Gui {
 			Box box = new Box(Orientation.VERTICAL, 0);
 			box.set_homogeneous(true);
 			
-			Image img = new Image.from_icon_name("user-info-symbolic");
+			Image img = new Image();
 			img.pixel_size = 64;
+			Gdk.Texture? img_performer = GestorImagenes.get_instancia().get_imagen_performer(performer);
+			if(img_performer != null)
+				img.paintable = img_performer;
+			else
+				img.icon_name = "user-info-symbolic";
 
 			Label lbl_name = new Label(performer.name);
 			lbl_name.ellipsize = Pango.EllipsizeMode.END;
